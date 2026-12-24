@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lumière — 輝きの記憶 — 光と色で描く、写真表現の世界。">
+<title>Lumière — 輝きの記憶 —</title>
+
+<style>
+:root {
+  --bg: #080b14;
+  --panel: #101624;
+  --text: #f1f2f7;
+  --muted: #a2aabd;
+  --accent: #b9c9e8;
+  --line: rgba(190,210,240,.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 10%, #1b2940 0%, transparent 48%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+}
+
+.logo {
+  font-size: 19px;
+  letter-spacing: .16em;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+  font-family: sans-serif;
+  font-size: 11px;
+  letter-spacing: .15em;
+}
+
+nav a {
+  color: #d0d8e8;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.hero {
+  min-height: 610px;
+  height: 90vh;
+  max-height: 850px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%,
+      rgba(155,190,235,.20),
+      rgba(65,95,145,.08) 28%,
+      transparent 65%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 65%;
+  top: 17%;
+  background: linear-gradient(transparent, #b9c9e8, transparent);
+  opacity: .35;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero .sub {
+  font-family: sans-serif;
+  font-size: 11px;
+  letter-spacing: .45em;
+  color: var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(36px, 7vw, 68px);
+  font-weight: 400;
+  letter-spacing: .18em;
+  margin: 18px 0;
+}
+
+.hero .japanese {
+  letter-spacing: .35em;
+  font-size: 13px;
+  color: #d4dced;
+}
+
+.hero .intro {
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .12em;
+}
+
+.hero-link {
+  display: inline-block;
+  margin-top: 38px;
+  padding: 11px 32px;
+  border: 1px solid var(--line);
+  font-family: sans-serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+  transition: .3s;
+}
+
+.hero-link:hover {
+  background: rgba(185,201,232,.12);
+  border-color: var(--accent);
+}
+
+section {
+  padding: 90px 7%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-heading .en {
+  color: var(--accent);
+  font-family: sans-serif;
+  font-size: 11px;
+  letter-spacing: .35em;
+}
+
+.section-heading h2 {
+  font-weight: 400;
+  font-size: 27px;
+  letter-spacing: .18em;
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chapter-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 38px;
+}
+
+.chapter-button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: .1em;
+  transition: .3s;
+}
+
+.chapter-button:hover,
+.chapter-button.active {
+  color: white;
+  border-color: var(--accent);
+  background: rgba(185,201,232,.10);
+}
+
+.chapter-description {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.chapter-description h3 {
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: .12em;
+}
+
+.chapter-description p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.photo-card {
+  min-width: 0;
+  text-align: center;
+}
+
+.photo-placeholder {
+  aspect-ratio: 3 / 4;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(177,199,235,.20), transparent 48%),
+    linear-gradient(145deg, #202b40, #0b101d 65%, #192338);
+  border: 1px solid rgba(190,210,240,.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(230,238,250,.48);
+  font-family: sans-serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.photo-card h4 {
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: .1em;
+  margin: 12px 0 3px;
+}
+
+.photo-card p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.info-section {
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.info-section .description {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.info-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--accent);
+  font-family: sans-serif;
+  font-size: 11px;
+  letter-spacing: .15em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 5px;
+}
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: sans-serif;
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 18px 5%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    gap: 15px;
+    font-size: 9px;
+  }
+
+  .hero {
+    height: 75vh;
+    min-height: 530px;
+  }
+
+  section {
+    padding: 65px 5%;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .chapter-button {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">Lumière</a>
+  <nav>
+    <a href="#gallery">PHOTO</a>
+    <a href="#retouch">RETOUCH</a>
+    <a href="#about">ABOUT</a>
+    <a href="#connect">CONNECT</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="sub">PHOTO &amp; RETOUCH ARCHIVE</div>
+      <h1>Lumière</h1>
+      <div class="japanese">— 輝きの記憶 —</div>
+      <p class="intro">
+        光と色が描き出す、もうひとつの世界。
+      </p>
+      <a class="hero-link" href="#gallery">EXPLORE THE GALLERY</a>
+    </div>
+  </div>
+
+  <section id="gallery">
+    <div class="section-heading">
+      <div class="en">PHOTO GALLERY</div>
+      <h2>光が紡ぐ、記憶の断片</h2>
+      <p>心に残る景色と、その一瞬の輝きを。</p>
+    </div>
+
+    <div class="chapter-tabs">
+      <button class="chapter-button active" data-chapter="beauty">BEAUTY</button>
+      <button class="chapter-button" data-chapter="cute">CUTE</button>
+      <button class="chapter-button" data-chapter="cool">COOL</button>
+      <button class="chapter-button" data-chapter="moment">MOMENT</button>
+      <button class="chapter-button" data-chapter="favorite">MY FAVORITE</button>
+    </div>
+
+    <div class="chapter-description">
+      <h3 id="chapter-title">BEAUTY — 心奪われる、その美しさ —</h3>
+      <p id="chapter-text">オパールの名にふさわしい、澄んだ瞳の輝き</p>
+    </div>
+
+    <div class="gallery" id="gallery-grid"></div>
+  </section>
+
+  <section id="retouch" class="info-section">
+    <div class="section-heading">
+      <div class="en">LIGHTROOM RETOUCH</div>
+      <h2>感覚から、表現へ。</h2>
+      <p>光を理解し、色を操り、自分だけの世界を描く。</p>
+    </div>
+    <p class="description">
+      Lightroomの基本から応用まで。
+      機能の意味や光と色の考え方を学びながら、
+      写真表現の可能性を広げていくレタッチ講座。
+    </p>
+    <a class="info-link" href="#connect">COMING SOON</a>
+  </section>
+
+  <section id="about" class="info-section">
+    <div class="section-heading">
+      <div class="en">ABOUT LUMIÈRE</div>
+      <h2>光の、その先へ。</h2>
+    </div>
+    <p class="description">
+      Lumièreは、写真表現とレタッチの可能性を探求する場所。
+      一枚の写真に宿る輝きと、そこに込めた想いを記録していきます。
+    </p>
+  </section>
+
+  <section id="connect" class="info-section">
+    <div class="section-heading">
+      <div class="en">CONNECT</div>
+      <h2>つながる、広がる。</h2>
+      <p>Lumièreの最新作品・活動はこちら。</p>
+    </div>
+    <a class="info-link" href="https://x.com/" target="_blank" rel="noopener noreferrer">
+      VISIT X
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  © Lumière — 輝きの記憶 —
+</footer>
+
+<script>
+const chapters = {
+  beauty: {
+    title: "BEAUTY — 心奪われる、その美しさ —",
+    text: "オパールの名にふさわしい、澄んだ瞳の輝き"
+  },
+  cute: {
+    title: "CUTE — 心がほどける、愛らしい瞬間 —",
+    text: "その笑顔に、今日も心を奪われて"
+  },
+  cool: {
+    title: "COOL — 凛とした美しさ —",
+    text: "静寂の中に輝く、揺るぎない美しさ"
+  },
+  moment: {
+    title: "MOMENT — その瞬間だけの輝き —",
+    text: "光が交差する、その刹那の輝き"
+  },
+  favorite: {
+    title: "MY FAVORITE — 私が心惹かれた景色 —",
+    text: "夢と現実が交わる、静かな夜に"
+  }
+};
+
+const grid = document.getElementById("gallery-grid");
+
+function showChapter(chapter) {
+  document.getElementById("chapter-title").textContent =
+    chapters[chapter].title;
+
+  document.getElementById("chapter-text").textContent =
+    chapters[chapter].text;
+
+  grid.innerHTML = "";
+
+  for (let i = 1; i <= 5; i++) {
+    const card = document.createElement("article");
+    card.className = "photo-card";
+
+    const placeholder = document.createElement("div");
+    placeholder.className = "photo-placeholder";
+    placeholder.textContent = "PHOTO 0" + i;
+
+    const title = document.createElement("h4");
+    title.textContent = "作品タイトル";
+
+    const caption = document.createElement("p");
+    caption.textContent = "Photograph / Lumière";
+
+    card.append(placeholder, title, caption);
+    grid.appendChild(card);
+  }
+
+  document.querySelectorAll(".chapter-button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.chapter === chapter
+    );
+  });
+}
+
+document.querySelectorAll(".chapter-button").forEach(button => {
+  button.addEventListener("click", () => {
+    showChapter(button.dataset.chapter);
+  });
+});
+
+showChapter("beauty");
+</script>
+
+</body>
+</html>
