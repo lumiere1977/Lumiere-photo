@@ -454,23 +454,30 @@ function showChapter(chapter) {
 
   grid.innerHTML = "";
 
-  for (let i = 1; i <= 5; i++) {
-    const card = document.createElement("article");
-    card.className = "photo-card";
+  const folder = chapter === "favorite" ? "my-favorite" : chapter;
+const prefix = chapter === "favorite" ? "favorite" : chapter;
+const count = chapter === "moment" ? 4 : 5;
 
-    const placeholder = document.createElement("div");
-    placeholder.className = "photo-placeholder";
-    placeholder.textContent = "PHOTO 0" + i;
+for (let i = 1; i <= count; i++) {
+  const card = document.createElement("article");
+  card.className = "photo-card";
 
-    const title = document.createElement("h4");
-    title.textContent = "作品タイトル";
+  const img = document.createElement("img");
+  img.src = `images/${folder}/${prefix}-${String(i).padStart(2, "0")}.jpg`;
+  img.alt = `${chapter} photo ${i}`;
+  img.style.width = "100%";
+  img.style.aspectRatio = "3 / 4";
+  img.style.objectFit = "cover";
 
-    const caption = document.createElement("p");
-    caption.textContent = "Photograph / Lumière";
+  const title = document.createElement("h4");
+  title.textContent = "作品タイトル";
 
-    card.append(placeholder, title, caption);
-    grid.appendChild(card);
-  }
+  const caption = document.createElement("p");
+  caption.textContent = "Photograph / Lumière";
+
+  card.append(img, title, caption);
+  grid.appendChild(card);
+}
 
   document.querySelectorAll(".chapter-button").forEach(button => {
     button.classList.toggle(
