@@ -211,6 +211,64 @@ section {
   text-align: center;
   margin-bottom: 32px;
 }
+  .retouch-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0 35px;
+}
+
+.retouch-button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--line);
+  background: rgba(185,201,232,0.04);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .1em;
+  transition: .3s;
+}
+
+.retouch-button:hover {
+  color: white;
+  border-color: var(--accent);
+  background: rgba(185,201,232,0.10);
+}
+
+.retouch-lessons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.retouch-lesson {
+  padding: 25px 20px;
+  border: 1px solid var(--line);
+  background: rgba(10,15,28,0.65);
+  text-align: center;
+}
+
+.retouch-lesson h3 {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  margin-bottom: 14px;
+}
+
+.retouch-lesson p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.retouch-lesson span {
+  display: block;
+  margin-top: 20px;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: .15em;
+}
 
 .chapter-description h3 {
   font-size: 19px;
@@ -325,7 +383,24 @@ footer {
     padding: 9px 12px;
     font-size: 10px;
   }
-}
+  .retouch-tabs {
+    gap: 8px;
+    margin: 24px 0 28px;
+  }
+
+  .retouch-button {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+
+  .retouch-lessons {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .retouch-lesson {
+    padding: 22px 16px;
+  }}
 /* Lumière - Random Twinkling Stars */
 body {
   isolation: isolate;
@@ -413,19 +488,47 @@ body {
     <div class="gallery" id="gallery-grid"></div>
   </section>
 
-  <section id="retouch" class="info-section">
-    <div class="section-heading">
-      <div class="en">LIGHTROOM RETOUCH</div>
-      <h2>感覚から、表現へ。</h2>
-      <p>光を理解し、色を操り、自分だけの世界を描く。</p>
-    </div>
-    <p class="description">
-      Lightroomの基本から応用まで。
-      機能の意味や光と色の考え方を学びながら、
-      写真表現の可能性を広げていくレタッチ講座。
-    </p>
-    <a class="info-link" href="#connect">COMING SOON</a>
-  </section>
+  
+<section id="retouch" class="info-section">
+  <div class="section-heading">
+    <div class="en">LIGHTROOM RETOUCH</div>
+    <h2>感覚から、表現へ。</h2>
+    <p>光を理解し、色を操り、自分だけの世界を描く。</p>
+  </div>
+
+  <p class="description">
+    Lightroomの基本から応用まで。
+    機能の意味や光と色の考え方を学びながら、
+    写真表現の可能性を広げていくレタッチ講座。
+  </p>
+
+  <div class="retouch-tabs">
+    <a class="retouch-button" href="#retouch-basic">基礎編</a>
+    <a class="retouch-button" href="#retouch-advanced">応用編</a>
+    <a class="retouch-button" href="#retouch-practice">実践編</a>
+  </div>
+
+  <div class="retouch-lessons">
+    <article id="retouch-basic" class="retouch-lesson">
+      <h3>基礎編</h3>
+      <p>Lightroomの基本機能と、レタッチの基礎を学ぶ。</p>
+      <span>COMING SOON</span>
+    </article>
+
+    <article id="retouch-advanced" class="retouch-lesson">
+      <h3>応用編</h3>
+      <p>マスクなどの応用機能を使い、表現の幅を広げる。</p>
+      <span>COMING SOON</span>
+    </article>
+
+    <article id="retouch-practice" class="retouch-lesson">
+      <h3>実践編</h3>
+      <p>学んだ機能を組み合わせ、作品を仕上げる。</p>
+      <span>COMING SOON</span>
+    </article>
+  </div>
+</section>
+
 
   <section id="about" class="info-section">
     <div class="section-heading">
