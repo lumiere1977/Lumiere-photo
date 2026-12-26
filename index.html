@@ -754,27 +754,55 @@ const starField = document.createElement("div");
 starField.id = "starfield";
 document.body.appendChild(starField);
 
+
 for (let i = 0; i < 200; i++) {
   const star = document.createElement("span");
-  star.className = Math.random() < 0.15 ? "star bright" : "star";
+  star.className = "star";
+
+  const tierRoll = Math.random();
+  let starSize = 1.5;
+  let glowSize = 5;
+
+  if (tierRoll < 0.03) {
+    // 一等星：約6個
+    star.classList.add("bright");
+    starSize = 4;
+    glowSize = 14;
+  } else if (tierRoll < 0.15) {
+    // 二等星：約24個
+    star.classList.add("bright");
+    starSize = 3;
+    glowSize = 9;
+  } else {
+    // 通常の星
+    starSize = 1 + Math.random();
+    glowSize = 4;
+  }
+
+  star.style.width = starSize + "px";
+  star.style.height = starSize + "px";
 
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 100 + "%";
+
   star.style.setProperty("--duration", (2 + Math.random() * 6) + "s");
   star.style.setProperty("--delay", (-Math.random() * 8) + "s");
   star.style.setProperty("--brightness", (0.3 + Math.random() * 0.6));
+
   const colorRoll = Math.random();
-let starColor = "#eaf4ff";
+  let starColor = "#eaf4ff";
 
-if (colorRoll > 0.90) starColor = "#ffb7a0";
-else if (colorRoll > 0.78) starColor = "#ffe6a3";
-else if (colorRoll > 0.58) starColor = "#9fcaff";
+  if (colorRoll > 0.90) starColor = "#ffb7a0";
+  else if (colorRoll > 0.78) starColor = "#ffe6a3";
+  else if (colorRoll > 0.58) starColor = "#9fcaff";
 
-star.style.backgroundColor = starColor;
-star.style.boxShadow = `0 0 7px 2px ${starColor}99`;
+  star.style.backgroundColor = starColor;
+  star.style.boxShadow =
+    `0 0 ${glowSize}px ${starColor}99`;
 
   starField.appendChild(star);
 }
+
 </script>
 <!-- Lumière BGM -->
 <audio id="lumiereBgm" loop>
