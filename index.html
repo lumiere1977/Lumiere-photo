@@ -459,26 +459,38 @@ body {
 const chapters = {
   beauty: {
     title: "BEAUTY — 心奪われる美しさ —",
-    text: "オパールの名にふさわしい、澄んだ瞳の輝き"
+    text: ""
   },
   cute: {
     title: "CUTE — 心がほどける愛らしさ —",
-    text: "その笑顔に、今日も心を奪われて"
+    text: ""
   },
   cool: {
     title: "COOL — 凛とした美しさ —",
-    text: "静寂の中に輝く、揺るぎない美しさ"
+    text: ""
   },
   moment: {
     title: "MOMENT — 一瞬の輝き —",
-    text: "光が交差する、その刹那の輝き"
+    text: ""
   },
   favorite: {
     title: "MY FAVORITE — 心惹かれた景色 —",
-    text: "夢と現実が交わる、静かな夜に"
+    text: ""
   }
 };
-
+const photoTitles = {
+  beauty: [
+    "紅に染まる、気高き美しさ",
+    "蒼に浮かぶ、静かなまなざし",
+    "光に微笑む、春色の天使",
+    "蒼き瞳に映る、秘密の微笑み",
+    "静寂に宿る、美しきひととき"
+  ],
+  cute: ["", "", "", "", ""],
+  cool: ["", "", "", "", ""],
+  moment: ["", "", "", "", ""],
+  favorite: ["", "", "", "", ""]
+};
 const grid = document.getElementById("gallery-grid");
 
 function showChapter(chapter) {
@@ -569,7 +581,7 @@ img.addEventListener("click", () => {
   document.addEventListener("keydown", handleEscape);
 });
   const title = document.createElement("h4");
-  title.textContent = "作品タイトル";
+  title.textContent = photoTitles[chapter][i - 1] || "";
 
   const caption = document.createElement("p");
   caption.textContent = "Photograph / Lumière";
