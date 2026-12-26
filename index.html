@@ -654,5 +654,60 @@ bgmButton.addEventListener("click", async () => {
   }
 });
 </script>
+<!-- Lumière Shooting Star -->
+<style>
+.shooting-star {
+  position: fixed;
+  top: 20vh;
+  right: -180px;
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(190, 220, 255, 0.5),
+    #ffffff
+  );
+  box-shadow: 0 0 8px 2px rgba(190, 220, 255, 0.5);
+  transform: rotate(-20deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: shootingStar 1.2s linear forwards;
+}
+
+@keyframes shootingStar {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: calc(-100vw - 250px) 18vh;
+  }
+}
+</style>
+
+<script>
+function createShootingStar() {
+  const star = document.createElement("div");
+  star.className = "shooting-star";
+  star.style.top = (Math.random() * 55 + 5) + "vh";
+
+  document.body.appendChild(star);
+
+  setTimeout(() => {
+    star.remove();
+  }, 1300);
+}
+
+function scheduleShootingStar() {
+  const delay = 8000 + Math.random() * 7000;
+
+  setTimeout(() => {
+    createShootingStar();
+    scheduleShootingStar();
+  }, delay);
+}
+
+scheduleShootingStar();
+</script>
 </body>
 </html>
