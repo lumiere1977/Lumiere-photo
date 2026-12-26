@@ -609,12 +609,14 @@ for (let i = 0; i < 200; i++) {
   star.style.setProperty("--delay", (-Math.random() * 8) + "s");
   star.style.setProperty("--brightness", (0.3 + Math.random() * 0.6));
   const colorRoll = Math.random();
-let starColor = "#e8f3ff";
-if (colorRoll > 0.94) starColor = "#ffd6b8";
-else if (colorRoll > 0.84) starColor = "#fff0c9";
-else if (colorRoll > 0.72) starColor = "#d8e8ff";
+let starColor = "#eaf4ff";
+
+if (colorRoll > 0.90) starColor = "#ffb7a0";
+else if (colorRoll > 0.78) starColor = "#ffe6a3";
+else if (colorRoll > 0.58) starColor = "#9fcaff";
+
 star.style.backgroundColor = starColor;
-star.style.boxShadow = `0 0 5px 1px ${starColor}80`;
+star.style.boxShadow = `0 0 7px 2px ${starColor}99`;
 
   starField.appendChild(star);
 }
