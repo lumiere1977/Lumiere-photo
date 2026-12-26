@@ -549,5 +549,47 @@ for (let i = 0; i < 200; i++) {
   starField.appendChild(star);
 }
 </script>
+<!-- Lumière BGM -->
+<audio id="lumiereBgm" loop>
+  <source src="lumiere-bgm.mp3" type="audio/mpeg">
+</audio>
+
+<button id="bgmButton" style="
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  padding: 10px 16px;
+  border: 1px solid rgba(190,220,255,0.5);
+  border-radius: 30px;
+  background: rgba(10,18,39,0.85);
+  color: #e8f3ff;
+  font-size: 13px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+">
+  ♫ BGM OFF
+</button>
+
+<script>
+const bgm = document.getElementById("lumiereBgm");
+const bgmButton = document.getElementById("bgmButton");
+
+bgm.volume = 0.25;
+
+bgmButton.addEventListener("click", async () => {
+  if (bgm.paused) {
+    try {
+      await bgm.play();
+      bgmButton.textContent = "♫ BGM ON";
+    } catch (error) {
+      bgmButton.textContent = "再生できません";
+    }
+  } else {
+    bgm.pause();
+    bgmButton.textContent = "♫ BGM OFF";
+  }
+});
+</script>
 </body>
 </html>
