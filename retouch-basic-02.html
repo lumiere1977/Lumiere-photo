@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カラーを知ろう | Lumière Lightroom Retouch</title>
+
+<style>
+:root {
+  --gold: #d9c49b;
+  --blue: #9db9e8;
+  --text: #e9eaf1;
+  --muted: #aeb5c7;
+  --panel: rgba(19, 29, 49, 0.82);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN",
+    Meiryo, sans-serif;
+  line-height: 1.9;
+  background:
+    radial-gradient(ellipse at 50% 0%, #18294a 0%, transparent 55%),
+    linear-gradient(145deg, #050912, #0c172b 55%, #050912);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(5, 9, 18, 0.94);
+  border-bottom: 1px solid rgba(217, 196, 155, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.logo span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px 55px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+.hero-sub {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.hero-line {
+  width: 70px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 24px 90px;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 35px;
+}
+
+.lesson-heading {
+  margin-bottom: 25px;
+}
+
+.lesson-number {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 3px 12px;
+  font-size: 12px;
+  margin-right: 12px;
+}
+
+.lesson-heading h2 {
+  display: inline-block;
+  font-size: 25px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.lead {
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.section {
+  border-top: 1px solid rgba(217, 196, 155, 0.3);
+  padding: 35px 0;
+}
+
+.section-title {
+  font-size: 20px;
+  margin: 0 0 20px;
+  letter-spacing: 1px;
+}
+
+.section p {
+  font-size: 14px;
+}
+
+.screen-placeholder,
+.compare-placeholder {
+  background: var(--panel);
+  border: 1px solid rgba(157, 185, 232, 0.35);
+  border-radius: 9px;
+  text-align: center;
+  padding: 28px 18px;
+  margin: 22px 0;
+}
+
+.screen-placeholder strong,
+.compare-placeholder strong {
+  color: var(--gold);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.screen-placeholder span,
+.compare-placeholder span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.item {
+  background: var(--panel);
+  border: 1px solid rgba(157, 185, 232, 0.25);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.item strong {
+  display: block;
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.item small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.detail-box {
+  background: var(--panel);
+  border: 1px solid rgba(157, 185, 232, 0.25);
+  border-radius: 9px;
+  padding: 22px;
+  margin: 22px 0;
+}
+
+.detail-box h4 {
+  color: var(--gold);
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.change-list {
+  margin-top: 18px;
+}
+
+.change-row {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px;
+}
+
+.change-label {
+  color: var(--gold);
+}
+
+.tip {
+  border-left: 2px solid var(--gold);
+  padding: 12px 16px;
+  background: rgba(217, 196, 155, 0.07);
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px !important;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.compare-placeholder {
+  margin: 0;
+  padding: 22px 10px;
+}
+
+.next-link {
+  display: block;
+  margin-top: 30px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid rgba(217, 196, 155, 0.35);
+  border-radius: 8px;
+  color: var(--gold);
+  background: var(--panel);
+}
+
+.next-link:hover {
+  border-color: var(--gold);
+}
+
+footer {
+  border-top: 1px solid rgba(217, 196, 155, 0.2);
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer a {
+  color: var(--gold);
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 12px 16px;
+  }
+
+  nav {
+    gap: 10px;
+    font-size: 10px;
+  }
+
+  .hero {
+    padding: 55px 18px 40px;
+  }
+
+  main {
+    padding: 0 16px 65px;
+  }
+
+  .lesson-heading h2 {
+    font-size: 21px;
+  }
+
+  .item-grid {
+    gap: 8px;
+  }
+
+  .item {
+    padding: 13px 8px;
+  }
+
+  .change-row {
+    grid-template-columns: 110px 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .comparison {
+    gap: 7px;
+  }
+
+  .compare-placeholder {
+    padding: 16px 5px;
+  }
+
+  .compare-placeholder strong {
+    font-size: 13px;
+  }
+
+  .compare-placeholder span {
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html">
+      Lumière
+      <span>— 輝きの記憶 —</span>
+    </a>
+
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="index.html#gallery">PHOTO</a>
+      <a href="index.html#retouch">RETOUCH</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>LIGHTROOM RETOUCH</h1>
+  <div class="hero-sub">基礎編</div>
+  <div class="hero-line"></div>
+  <div class="hero-description">
+    光と色を理解し、写真表現を深める。
+  </div>
+</div>
+
+<main>
+
+  <div class="breadcrumb">
+    <a href="index.html">HOME</a>
+    ＞ <a href="retouch-basic.html">レタッチ講座 ＞ 基礎編</a>
+    ＞ 第2回：カラーを知ろう
+  </div>
+
+  <div class="lesson-heading">
+    <span class="lesson-number">基礎編 02</span>
+    <h2>カラーを知ろう</h2>
+  </div>
+
+  <p class="lead">
+    写真の色味や鮮やかさを調整する「カラー」の基本を学びます。
+    色の変化を理解し、写真の雰囲気を整えていきましょう。
+  </p>
+
+  <section class="section">
+    <h3 class="section-title">01　編集画面を開く</h3>
+
+    <p>
+      Lightroomで写真を選択し、画面下部にある
+      「編集」をタップします。
+      編集メニューから「カラー」を選択しましょう。
+    </p>
+
+    <div class="screen-placeholder">
+      <strong>編集メニュー画面</strong>
+      <span>実際のLightroom画面を後から掲載します。</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">02　カラーの項目</h3>
+
+    <p>
+      「カラー」では、写真の色味や鮮やかさを調整できます。
+      色の基本となる項目を確認しましょう。
+    </p>
+
+    <div class="screen-placeholder">
+      <strong>カラー編集画面</strong>
+      <span>実際のLightroom画面を後から掲載します。</span>
+    </div>
+
+    <div class="item-grid">
+      <div class="item">
+        <strong>色温度</strong>
+        <small>写真全体の暖かさ・冷たさ</small>
+      </div>
+      <div class="item">
+        <strong>色かぶり補正</strong>
+        <small>緑・マゼンタの色味</small>
+      </div>
+      <div class="item">
+        <strong>自然な彩度</strong>
+        <small>色の鮮やかさを自然に調整</small>
+      </div>
+      <div class="item">
+        <strong>彩度</strong>
+        <small>色全体の鮮やかさ</small>
+      </div>
+    </div>
+
+    <p class="note">
+      このほかに、色調整とカラーミキサーも使用します。
+    </p>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">03　各項目の役割と効果</h3>
+
+    <p>
+      まずは、それぞれの項目が写真の色にどのような変化を
+      与えるのかを理解していきましょう。
+    </p>
+
+    <div class="detail-box">
+      <h4>色温度</h4>
+      <p>
+        色温度は、写真全体の色味を暖色系または寒色系に
+        調整する機能です。
+      </p>
+
+      <div class="change-list">
+        <div class="change-row">
+          <div class="change-label">数値を上げる</div>
+          <div>黄色やオレンジ寄りの暖かい色味になる。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">数値を下げる</div>
+          <div>青寄りの冷たい色味になる。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">使用する場面</div>
+          <div>写真全体の雰囲気を暖かく、または涼しげに整えたいとき。</div>
+        </div>
+      </div>
+
+      <h4 style="margin-top:25px;">色温度の変化を比較する</h4>
+      <div class="comparison">
+        <div class="compare-placeholder">
+          <strong>−50</strong>
+          <span>比較画像を追加予定</span>
+        </div>
+        <div class="compare-placeholder">
+          <strong>0</strong>
+          <span>元の状態</span>
+        </div>
+        <div class="compare-placeholder">
+          <strong>＋50</strong>
+          <span>比較画像を追加予定</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-box">
+      <h4>色かぶり補正</h4>
+      <p>
+        色かぶり補正は、写真全体に加わった緑やマゼンタの
+        色味を調整する機能です。
+      </p>
+
+      <div class="change-list">
+        <div class="change-row">
+          <div class="change-label">数値を上げる</div>
+          <div>マゼンタ寄りの色味になる。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">数値を下げる</div>
+          <div>緑寄りの色味になる。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">使用する場面</div>
+          <div>写真全体の緑や赤紫の色かぶりを整えたいとき。</div>
+        </div>
+      </div>
+
+      <h4 style="margin-top:25px;">色かぶり補正の変化を比較する</h4>
+      <div class="comparison">
+        <div class="compare-placeholder">
+          <strong>−50</strong>
+          <span>比較画像を追加予定</span>
+        </div>
+        <div class="compare-placeholder">
+          <strong>0</strong>
+          <span>元の状態</span>
+        </div>
+        <div class="compare-placeholder">
+          <strong>＋50</strong>
+          <span>比較画像を追加予定</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-box">
+      <h4>自然な彩度</h4>
+      <p>
+        自然な彩度は、色の強さを調整する機能です。
+        彩度の低い色を中心に、比較的自然な印象を保ちながら
+        鮮やかさを変えます。
+      </p>
+
+      <div class="change-list">
+        <div class="change-row">
+          <div class="change-label">数値を上げる</div>
+          <div>色の薄い部分を中心に、鮮やかさが増す。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">数値を下げる</div>
+          <div>写真全体の色が落ち着いた印象になる。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">使用する場面</div>
+          <div>色を自然に引き立てたいときや、鮮やかさを控えめにしたいとき。</div>
+        </div>
+      </div>
+
+      <h4 style="margin-top:25px;">自然な彩度の変化を比較する</h4>
+      <div class="comparison">
+        <div class="compare-placeholder">
+          <strong>−50</strong>
+          <span>比較画像を追加予定</span>
+        </div>
+        <div class="compare-placeholder">
+          <strong>0</strong>
+          <span>元の状態</span>
+        </div>
+        <div class="compare-placeholder">
+          <strong>＋50</strong>
+          <span>比較画像を追加予定</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-box">
+      <h4>彩度</h4>
+      <p>
+        彩度は、写真に含まれる色全体の鮮やかさを
+        調整する機能です。
+      </p>
+
+      <div class="change-list">
+        <div class="change-row">
+          <div class="change-label">数値を上げる</div>
+          <div>写真全体の色が鮮やかになる。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">数値を下げる</div>
+          <div>写真全体の色が薄くなり、落ち着いた印象になる。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">使用する場面</div>
+          <div>写真全体の色の強さを調整したいとき。</div>
+        </div>
+      </div>
+
+      <h4 style="margin-top:25px;">彩度の変化を比較する</h4>
+      <div class="comparison">
+        <div class="compare-placeholder">
+          <strong>−50</strong>
+          <span>比較画像を追加予定</span>
+        </div>
+        <div class="compare-placeholder">
+          <strong>0</strong>
+          <span>元の状態</span>
+        </div>
+        <div class="compare-placeholder">
+          <strong>＋50</strong>
+          <span>比較画像を追加予定</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>ポイント</strong><br>
+      自然な彩度と彩度は、どちらも色の鮮やかさを調整します。
+      変化の仕方を比較しながら、目的に合わせて使い分けましょう。
+    </div>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">04　色調整</h3>
+
+    <p>
+      色調整では、写真の明るい部分・中間部分・暗い部分などに
+      色味を加え、写真全体の雰囲気を整えます。
+    </p>
+
+    <div class="screen-placeholder">
+      <strong>色調整画面</strong>
+      <span>実際のLightroom画面を後から掲載します。</span>
+    </div>
+
+    <div class="detail-box">
+      <h4>色調整の役割</h4>
+      <p>
+        写真の明暗に合わせて色を加えることで、
+        自然な色味とは異なる演出的な表現を作ることができます。
+      </p>
+
+      <div class="change-list">
+        <div class="change-row">
+          <div class="change-label">色を加える</div>
+          <div>選んだ明暗の範囲に色味が加わる。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">色を調整する</div>
+          <div>写真の雰囲気や印象を変えられる。</div>
+        </div>
+        <div class="change-row">
+          <div class="change-label">使用する場面</div>
+          <div>夕暮れの暖かさや、夜の青い空気感などを表現したいとき。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-placeholder">
+      <strong>色調整の比較画像</strong>
+      <span>調整前・調整後の写真を後から掲載します。</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">05　カラーミキサー</h3>
+
+    <p>
+      カラーミキサーでは、写真に含まれる特定の色を選び、
+      色相・彩度・輝度を個別に調整できます。
+    </p>
+
+    <div class="screen-placeholder">
+      <strong>カラーミキサー画面</strong>
+      <span>実際のLightroom画面を後から掲載します。</span>
+    </div>
+
+    <div class="item-grid">
+      <div class="item">
+        <strong>色相</strong>
+        <small>色合いを変える</small>
+      </div>
+      <div class="item">
+        <strong>彩度</strong>
+        <small>色の鮮やかさを変える</small>
+      </div>
+      <div class="item">
+        <strong>輝度</strong>
+        <small>色の明るさを変える</small>
+      </div>
+    </div>
+
+    <div class="detail-box">
+      <h4>色相</h4>
+      <p>
+        選択した色を、別の色合いへ変化させます。
+        例えば、赤をオレンジ寄りにしたり、青を紫寄りにしたりできます。
+      </p>
+
+      <h4>彩度</h4>
+      <p>
+        選択した色だけの鮮やかさを調整します。
+        特定の色を目立たせたり、落ち着かせたりできます。
+      </p>
+
+      <h4>輝度</h4>
+      <p>
+        選択した色の明るさを調整します。
+        色の印象を保ちながら、明るさを整えられます。
+      </p>
+    </div>
+
+    <div class="tip">
+      <strong>ポイント</strong><br>
+      カラーミキサーは、写真全体ではなく特定の色を調整する機能です。
+      髪や衣装、背景など、色ごとの印象を整えるときに役立ちます。
+    </div>
+
+    <div class="screen-placeholder">
+      <strong>カラーミキサーの比較画像</strong>
+      <span>調整前・調整後の写真を後から掲載します。</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">06　次の項目へ</h3>
+
+    <p>
+      カラーの基本を理解したら、次は「ぼかし」について
+      学んでいきましょう。
+    </p>
+
+    <a class="next-link" href="retouch-basic.html">
+      基礎編カテゴリー一覧へ戻る →
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <a href="index.html">Lumière — 輝きの記憶 —</a>
+  <p>光と色が描き出す、もうひとつの世界。</p>
+</footer>
+
+</body>
+</html>
