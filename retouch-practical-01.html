@@ -608,6 +608,54 @@ footer a {
   <a href="index.html">Lumière — 輝きの記憶 —</a>
   <p>光と色が描き出す、もうひとつの世界。</p>
 </footer>
+<style>
+.image-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
 
+.image-zoom-overlay img {
+    max-width: 100%;
+    max-height: 95vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+</style>
+
+<div class="image-zoom-overlay" id="imageZoom">
+    <img src="" alt="拡大画像">
+</div>
+
+<script>
+const zoomOverlay = document.getElementById("imageZoom");
+const zoomImage = zoomOverlay.querySelector("img");
+
+document.querySelectorAll(".practical-comparison img").forEach(img => {
+    img.style.cursor = "zoom-in";
+
+    img.addEventListener("click", () => {
+        zoomImage.src = img.src;
+        zoomOverlay.style.display = "flex";
+    });
+});
+
+zoomOverlay.addEventListener("click", () => {
+    zoomOverlay.style.display = "none";
+    zoomImage.src = "";
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        zoomOverlay.style.display = "none";
+        zoomImage.src = "";
+    }
+});
+</script>
 </body>
 </html>
