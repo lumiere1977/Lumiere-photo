@@ -131,6 +131,11 @@ section.section {
   gap: 10px;
   margin: 20px 0;
 }
+  .comparison h4 {
+    grid-column: 1 / -1;
+    margin: 20px 0 5px;
+    color: var(--gold);
+}
 .compare-placeholder {
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -182,8 +187,12 @@ footer {
   .page-title { align-items: flex-start; flex-direction: column; gap: 9px; }
   h2 { font-size: 23px; }
   .item-grid { grid-template-columns: repeat(2, 1fr); }
-  .comparison { gap: 7px; }
-  .compare-placeholder { min-height: 105px; font-size: 12px; }
+ .comparison {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+}
+.compare-placeholder { min-height: 105px; font-size: 12px; }
+
 }
 </style>
 </head>
@@ -328,19 +337,84 @@ footer {
   </p>
 
   <div class="comparison">
-    <div class="compare-placeholder">
-      <strong>−50</strong>
-      <span>比較画像を追加予定</span>
-    </div>
-    <div class="compare-placeholder">
-      <strong>0</strong>
-      <span>元の状態</span>
-    </div>
-    <div class="compare-placeholder">
-      <strong>＋50</strong>
-      <span>比較画像を追加予定</span>
-    </div>
+
+  <h4>テクスチャの変化</h4>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-sample.png" alt="テクスチャ調整前" style="width:100%; height:auto;">
+    <strong>元画像</strong>
   </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-texture-minus.jpg" alt="テクスチャ−50" style="width:100%; height:auto;">
+    <strong>−50</strong>
+  </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-texture-plus.jpg" alt="テクスチャ＋50" style="width:100%; height:auto;">
+    <strong>＋50</strong>
+  </div>
+
+  <h4>明瞭度の変化</h4>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-sample.png" alt="明瞭度調整前" style="width:100%; height:auto;">
+    <strong>元画像</strong>
+  </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-clarity-minus.jpg" alt="明瞭度−50" style="width:100%; height:auto;">
+    <strong>−50</strong>
+  </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-clarity-plus.jpg" alt="明瞭度＋50" style="width:100%; height:auto;">
+    <strong>＋50</strong>
+  </div>
+
+  <h4>かすみの除去の変化</h4>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-sample.png" alt="かすみの除去調整前" style="width:100%; height:auto;">
+    <strong>元画像</strong>
+  </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-dehaze-minus.jpg" alt="かすみの除去−50" style="width:100%; height:auto;">
+    <strong>−50</strong>
+  </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-dehaze-plus.jpg" alt="かすみの除去＋50" style="width:100%; height:auto;">
+    <strong>＋50</strong>
+  </div>
+
+  <h4>周辺光量補正の変化</h4>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-sample.png" alt="周辺光量補正調整前" style="width:100%; height:auto;">
+    <strong>元画像</strong>
+  </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-vignette-minus.jpg" alt="周辺光量補正−50" style="width:100%; height:auto;">
+    <strong>−50</strong>
+  </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-vignette-plus.jpg" alt="周辺光量補正＋50" style="width:100%; height:auto;">
+    <strong>＋50</strong>
+  </div>
+
+  <h4>粒子の変化</h4>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-sample.png" alt="粒子調整前" style="width:100%; height:auto;">
+    <strong>元画像</strong>
+  </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-grain-plus.jpg" alt="粒子＋50" style="width:100%; height:auto;">
+    <strong>＋50</strong>
+  </div>
+
+  <h4>光彩の変化</h4>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-sample.png" alt="光彩調整前" style="width:100%; height:auto;">
+    <strong>元画像</strong>
+  </div>
+  <div class="compare-placeholder">
+    <img src="images/effect/effect-glow-plus.jpg" alt="光彩＋50" style="width:100%; height:auto;">
+    <strong>＋50</strong>
+  </div>
+
+</div>
 
   <p class="note">
     ※数値は変化を理解するための教材用です。実際の推奨設定値ではありません。
