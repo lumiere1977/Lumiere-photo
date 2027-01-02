@@ -426,12 +426,14 @@ footer a {
 
 /* 実践編：編集前・編集後の比較 */
 .practical-comparison {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin: 24px 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 24px 0;
 }
-
+.expression-comparison {
+    grid-template-columns: repeat(3, 1fr);
+}
 .practical-comparison img {
   width: 100%;
   height: auto;
@@ -807,7 +809,7 @@ footer a {
     さまざまな雰囲気を表現できます。
   </p>
 
-  <div class="practical-comparison">
+  <div class="practical-comparison expression-comparison">
     <div>
       <div class="practical-label">CINEMATIC</div>
       <img src="images/practical/yuno-cinematic.jpg"
@@ -822,7 +824,7 @@ footer a {
 
     <div>
       <div class="practical-label">DREAMY LIGHT</div>
-      <img src="images/practical/yuno-dreamy-light.jpg"
+      <img src="images/practical/yuno-dreamy.jpg"
            alt="幻想的な光の表現">
       <div class="setting-list">
         <div class="setting-item">
